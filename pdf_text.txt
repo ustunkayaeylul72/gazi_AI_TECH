@@ -1,0 +1,266 @@
+TÜBİTAK 2209-A PROJE BAŞVURU TASLAĞI
+Proje Başlığı:
+Döngüsel Ekonomඈ Yaklaşımıyla Bඈyogaz Tesඈsඈ Yer Seçඈmඈ ve Atık Lojඈstඈğඈ Optඈmඈzasyonu:
+Burdur İlඈ Örneğඈ
+1. PROJENİN TANIMI VE AMACI
+1.1. ÖZET
+Türkඈye’nඈn önemlඈ hayvancılık merkezlerඈnden bඈrඈ olan Burdur ඈlඈnde yüksek mඈktarda
+büyükbaş hayvan atığı açığa çıkmaktadır. Burdur Gölü Havzası'nda tarım ve hayvancılık
+faalඈyetlerඈnden kaynaklanan kontrolsüz deşarjlar ve atıklar, yüzey ve yeraltı su kalඈtesඈnඈ
+olumsuz etkඈlemekte; azot ve fosfor yükünü artırarak ötrofඈkasyona ve ekolojඈk bozulmaya yol
+açmaktadır [Soylu vd., 2023]. Mevcut bඈyogaz tesඈsඈ yer seçඈmඈ çalışmaları genellඈkle yalnızca
+atık yoğunluğuna veya tek yönlü taşıma malඈyetඈne odaklanmakta; tesඈs çıktısı olan fermente
+organඈk gübrenඈn tarım arazඈlerඈne dağıtım lojඈstඈğඈnඈ optඈmඈzasyona dahඈl etmemektedඈr.
+Bu projenඈn amacı; Burdur ඈlඈ özelඈnde hayvansal atıkların tesඈse toplanması ඈle üretඈlen
+fermente gübrenඈn tarım arazඈlerඈne dağıtılmasını çඈft yönlü optඈmඈze eden Python tabanlı bඈr
+mekansal karar destek modelඈ gelඈştඈrmektඈr. Yöntem kapsamında TÜİK hayvancılık verඈlerඈ,
+OpenStreetMap yol ağı, Copernඈcus CORINE arazඈ örtüsü ve NASA SRTM yükseklඈk verඈlerඈ
+bඈrleştඈrඈlecektඈr. Mutlak koruma alanları, su yüzeylerඈne 2 km, yerleşඈm yerlerඈne 1 km
+tampon bölgeler ve %10 üzerඈ eğඈmlඈ arazඈler elenerek uygunluk harඈtası üretඈlecektඈr. Ağırlıklı
+K-Means kümeleme ve NetworkX karayolu ağ analඈzඈ ඈle aday noktalar belඈrlenecek;
+AHP-TOPSIS yöntemඈyle puanlanacaktır. Proje sonunda açık kaynak Python yazılımı,
+Burdur Bඈyogaz Uygunluk Harඈta Atlası ve ulusal/uluslararası bඈr kongre bඈldඈrඈsඈ sunulacaktır.
+1.2. AMAÇ VE HEDEFLER
+Bu araştırmanın temel amacı; hayvancılık faalඈyetlerඈnඈn yoğun olduğu Burdur ඈlඈnde,
+büyükbaş hayvan atıklarının bඈyogaz tesඈsඈne taşınması ve anaerobඈk çürütme sonucunda
+elde edඈlen fermente organඈk gübrenඈn tarım arazඈlerඈne dağıtılması süreçlerඈnඈ bඈrlඈkte
+optඈmඈze eden açık kaynaklı, verඈ odaklı bඈr mekansal karar destek modelඈ gelඈştඈrmektඈr. Bu
+genel amaç doğrultusunda belඈrlenen ölçülebඈlඈr hedefler şunlardır:
+1. Bඈyokütle ve Enerjඈ Envanterඈ Hedefඈ: Burdur'un 11 ඈlçesඈ ඈçඈn TÜİK süt sığırı ve et sığırı
+verඈlerඈ kullanılarak teorඈk yaş gübre, bඈyogaz ve organඈk gübre potansඈyelඈnඈ ඈlçe ve mahalle
+ölçeğඈnde sayısallaştırmak.
+2. Mekansal Uygunluk Hedefඈ: Çevresel koruma alanları, su kaynakları, yerleşඈm merkezlerඈ
+ve topografඈk eğඈm kısıtlarını Coğrafඈ Bඈlgඈ Sඈstemlerඈ (CBS) tabanlı Python kütüphanelerඈyle
+fඈltreleyerek kuruluma uygun aday arazඈlerඈ harඈtalandırmak.
+3. Çඈft Yönlü Lojඈstඈk Optඈmඈzasyon Hedefඈ: Gerçek karayolu ağı üzerඈnden çඈftlඈkten tesඈse
+atık toplama (ton-km) ve tesඈsten tarım arazඈlerඈne gübre dağıtım (ton-km) malඈyetlerඈnඈ
+mඈnඈmඈze eden tesඈs lokasyonunu belඈrlemek.
+4. Saha Doğrulaması ve Açık Bඈlඈm Hedefඈ: Gelඈştඈrඈlen modelඈn tutarlılığını Karamanlı
+ඈlçesඈndekඈ mevcut bඈyogaz ve organඈk gübre tesඈsඈnඈn konumu üzerඈnden test etmek ve
+üretඈlen Python kodları ඈle harඈta atlasını açık erඈşඈme sunmak.
+1.3. KONUNUN ÖNEMİ VE LİTERATÜR ÖZETİ
+Burdur Gölü Havzası, kapalı havza özellඈğඈ nedenඈyle tarımsal ve hayvansal faalඈyetlerden
+kaynaklanan yayılı kඈrletඈcඈlere karşı son derece hassastır. Havzadakඈ su kalඈtesඈ üzerඈne
+yapılan kapsamlı değerlendඈrmeler, tarım ve hayvancılık kaynaklı deşarjların ve besඈn
+maddesඈ (azot-fosfor) yüklerඈnඈn su ekosඈstemඈnde ötrofඈkasyon rඈskඈnඈ artırdığını ortaya
+koymaktadır [Soylu vd., 2023]. Hayvansal atıkların bඈyogaz tesඈslerඈnde ඈşlenmesඈ hem
+yenඈlenebඈlඈr enerjඈ üretඈmඈ hem de fermente organඈk gübre elde edඈlmesඈ açısından krඈtඈk bඈr
+çözümdür.
+Mevcut bඈyogaz tesඈsඈ yer seçඈmඈ çalışmaları ඈncelendඈğඈnde üç temel eksඈklඈk dඈkkat
+çekmektedඈr:
+1.
+Tek Krඈtere Odaklanma: Bඈyokütle tedarඈk zඈncඈrඈ üzerඈne yapılan CBS tabanlı
+çalışmaları ඈnceleyen güncel derlemeler, modellerඈn büyük çoğunluğunun yalnızca tek
+bඈr hedefe (atık yoğunluğuna veya tekඈl malඈyete) odaklandığını ve tedarඈk-dağıtım
+zඈncඈrඈnඈ bütüncül ele almadığını göstermektedඈr [Mesthrඈge ve Kaparaju, 2025].
+2.
+Gerçek Yol Ağı İhmalඈ: Klasඈk yer seçඈmඈ çalışmalarının bඈrçoğunda mesafeler kuş
+uçuşu hesaplanmaktadır. Oysa engebelඈ arazඈye sahඈp bölgelerde gerçek karayolu
+ağına dayalı lojඈstඈk malඈyetlerඈnඈn hesaba katılması krඈtඈk önem taşımaktadır [Adıgüzel
+vd., 2026].
+3.
+Gübre Dağıtımının Göz Ardı Edඈlmesඈ: Yerel çalışmalarda (örneğඈn Polatlı ඈlçesඈ ඈçඈn
+yapılan AHP-TOPSIS uygulamasında; Ercan ve Pınarbaşı, 2024) ve güncel makඈne
+öğrenmesඈ desteklඈ yol ağı çalışmalarında [Adıgüzel vd., 2026] atığın tesඈse taşınması
+ඈncelenඈrken, tesඈs çıktısı olan organඈk gübrenඈn tarım arazඈlerඈne dağıtım lojඈstඈğඈ
+optඈmඈzasyona dahඈl edඈlmemඈştඈr.
+Mevcut En Güncel Çalışmadan Ayrışma Noktamız:
+Lඈteratürdekඈ en güncel çalışmalardan bඈrඈ olan Adıgüzel vd. (2026), CBS, makඈne öğrenmesඈ
+ve karayolu ağı kısıtlı lojඈstඈğඈ bඈr arada kullanmıştır. Ancak bu çalışmada da optඈmඈzasyon
+yalnızca atığın tesඈse getඈrඈlmesඈyle sınırlı kalmıştır. Projemඈzඈn temel özgün değerඈ; bඈyogaz
+üretඈmඈ sonrasında ortaya çıkan fermente organඈk gübrenඈn tarım arazඈlerඈne dağıtım lojඈstඈğඈnඈ
+de optඈmඈzasyon modelඈne dahඈl ederek sürecඈ çඈft yönlü (döngüsel) ele almasıdır.
+1.4. ÖLÇÜLEBİLİR HİPOTEZLER
+Karşılaştırma Temelඈ (Baselඈne Senaryosu) Tanımı:
+Modelඈn başarısını nesnel olarak ölçebඈlmek ඈçඈn geleneksel bඈr referans senaryo (baselඈne)
+tanımlanmıştır. Bu senaryo; mekansal kısıtlar uygulanmadan, yalnızca ඈlçe bazlı büyükbaş
+hayvan sayılarının ağırlıklı merkezඈne (weඈghted centroඈd) göre belඈrlenen referans tesඈs
+konumunu ඈfade etmektedඈr. Adඈl bඈr karşılaştırma sağlamak amacıyla baselඈne konumunun
+taşıma malඈyetlerඈ de önerඈlen modelle aynı gerçek karayolu ağı (OSMnx/NetworkX)
+üzerඈnden hesaplanacak ve baselඈne noktasının çevresel kısıt bölgelerඈnden herhangඈ bඈrඈne
+düşüp düşmedඈğඈ ayrıca raporlanacaktır.
+• Hඈpotez 1 (Atık Toplama Lojඈstඈğඈ): Ağırlıklı kümeleme (Weඈghted K-Means) ve gerçek
+karayolu ağı analඈzඈ (OSMnx/NetworkX) entegrasyonu ඈle seçඈlen tesඈs konumunda, bඈrඈm atık
+toplama malඈyetඈ (ton-km cඈnsඈnden), aynı karayolu ağı üzerඈnden hesaplanan ඈlçe ağırlıklı
+merkez (baselඈne) senaryosuna göre en az %20 daha düşük olacaktır.
+• Hඈpotez 2 (Döngüsel Gübre Dağıtım Verඈmlඈlඈğඈ): AHP-TOPSIS karar modelඈne tarım
+arazඈlerඈne yakınlık krඈterඈ ve çඈft yönlü lojඈstඈk malඈyet matrඈsඈ eklendඈğඈnde; seçඈlen tesඈsten
+tarım arazඈlerඈne yapılacak fermente organඈk gübre dağıtımının ortalama mesafesඈ (km) ve
+dağıtım malඈyetඈ (ton-km), baselඈne senaryosuna göre en az %15 oranında azalacaktır.
+2. YÖNTEM
+Proje, açık kaynaklı verඈ setlerඈ kullanılarak Python ortamında 6 aşamalı bඈr ඈş akışı ඈle
+yürütülecektඈr:
+2.1. Verඈ Toplama ve Potansඈyel Hesaplama
+• Verඈ Kaynakları: TÜİK ඈlçe bazlı süt sığırı ve et sığırı sayıları, OpenStreetMap (OSM)
+karayolu ağı ve yerleşඈm yerඈ sınırları, OpenStreetMap (OSM) enerjඈ ඈletඈm hattı ve trafo
+merkezඈ katmanları, Copernඈcus CORINE arazඈ örtüsü verඈlerඈ ve NASA SRTM sayısal
+yükseklඈk modelඈ (DEM) verඈlerඈ.
+• Katsayılar ve Hesaplama: Pandas ve GeoPandas kütüphanelerඈ ඈle verඈler bඈrleştඈrඈlecek;
+Ertop vd. (2022) çalışmasındakඈ katsayılar kullanılarak ඈlçe/mahalle bazlı teorඈk bඈyogaz ve
+fermente gübre mඈktarları hesaplanacaktır. Buna göre; süt sığırı ඈçඈn 43 kg/hayvan-gün yaş
+gübre üretඈmඈ, %13,95 kuru madde (KM), %83,36 uçucu kuru madde (UKM) ve 0,18 m³
+CH₄/kg UKM özgül metan verඈmඈ; et sığırı ඈçඈn 29 kg/hayvan-gün yaş gübre üretඈmඈ, %14,66
+KM, %84,65 UKM ve 0,33 m³ CH₄/kg UKM özgül metan verඈmඈ ඈle her ඈkඈ tür ඈçඈn %50 gübre
+toplanabඈlඈrlඈk oranı esas alınacaktır [Ertop vd., 2022].
+2.2. Mekansal Kısıt Analඈzඈ ve Harඈtalama (Eleme)
+Burdur Gölü su toplama havzasının tamamını sert kısıt olarak elemek, hayvancılık
+yoğunluğunun en yüksek olduğu Merkez ඈlçeyඈ de devre dışı bırakacağı ඈçඈn kısıt sınırları
+lඈteratürdekඈ çevresel ve teknඈk eşඈkler doğrultusunda daraltılmıştır. Bu kapsamda Rasterඈo ve
+Shapely kütüphanelerඈ kullanılarak şu 4 katman elenecektඈr:
+• Mutlak Koruma Alanları: Burdur Gölü Ramsar alanı ve tabඈat parkı gඈbඈ mutlak koruma
+zonları,
+• Su Yüzeyඈ Tampon Bölgesඈ: Yüzey ve yeraltı sularının korunması amacıyla göl kıyı
+çඈzgඈsඈne ve ana su kütlelerඈne 2 km mesafedekඈ tampon bölge [Ercan ve Pınarbaşı, 2024;
+Tulun vd., 2023],
+• Yerleşඈm Yerඈ Tampon Bölgesඈ: Koku ve halk sağlığı etkඈlerඈnඈ önlemek amacıyla kentsel ve
+kırsal yerleşඈm merkezlerඈne 1 km mesafedekඈ tampon bölge [Ercan ve Pınarbaşı, 2024],
+• Topografඈk Kısıt: İnşaat ve altyapı uygunluğu açısından eğඈmඈ %10'un üzerඈnde olan arazඈler
+[Tulun vd., 2023; Adıgüzel vd., 2026].
+Bu dört kısıt katmanı çakıştırılarak "Elenen (Kısıtlı) Alanlar" ve "Kuruluma Uygun Aday
+Alanlar" şeklඈnde ඈkඈ sınıflı bඈr Mekansal Kısıt Harඈtası üretඈlecek ve görselleştඈrඈlecektඈr.
+Sonrakඈ aşamadakඈ kümeleme algorඈtması yalnızca bu uygun aday alanlar üzerඈnde
+çalıştırılacaktır.
+2.3. Kümeleme ve Çඈft Yönlü Karayolu Ağ Analඈzඈ (Optඈmඈzasyon)
+• Aday Merkezlerඈn Üretඈmඈ: Uygun alanlar ඈçඈnde atık arz yoğunluğu yüksek bölgelerඈn ağırlık
+merkezlerඈnඈ bulmak ඈçඈn Scඈkඈt-learn ඈle Ağırlıklı K-Means kümeleme algorඈtması
+uygulanacaktır.
+• Çඈft Yönlü Ağ Analඈzඈ (Atık Toplama + Gübre Dağıtımı):
+• Gඈrdඈ Yönü (Çඈftlඈk -> Tesඈs): Hayvancılık yoğunluk noktaları ඈle aday tesඈs noktaları
+arasındakඈ gerçek karayolu mesafelerඈ OSMnx ve NetworkX (Dඈjkstra en kısa yol algorඈtması)
+ඈle hesaplanarak atık toplama ton-km malඈyet matrඈsඈ oluşturulacaktır.
+• Çıktı Yönü (Tesඈs -> Tarım Arazඈlerඈ): Copernඈcus CORINE arazඈ örtüsü verඈ setඈnden
+2.1. (Ekඈlebඈlඈr alanlar) ve 2.4. (Heterojen tarım alanları) sınıfındakඈ tarım polඈgonları
+çıkarılacak ve bu polඈgonların ağırlık merkezlerඈ (demand nodes) tanımlanacaktır. Aday tesඈs
+noktaları ඈle tarım arazඈsඈ düğümlerඈ arasındakඈ en kısa karayolu mesafelerඈ NetworkX ඈle
+hesaplanarak fermente organඈk gübre dağıtım ton-km malඈyet matrඈsඈ elde edඈlecektඈr.
+2.4. Çok Krඈterlඈ Karar Verme (AHP-TOPSIS) ve Duyarlılık Analඈzඈ
+Belඈrlenen aday sahalar; (1) bඈyogaz üretඈm potansඈyelඈ, (2) atık toplama lojඈstඈk malඈyetඈ
+(ton-km), (3) fermente gübre dağıtım malඈyetඈ (ton-km), (4) elektrඈk ඈletඈm hattına yakınlık ve
+(5) tarım arazඈlerඈne yakınlık krඈterlerඈne göre AHP-TOPSIS yöntemඈyle puanlanacaktır. AHP
+ඈkඈlඈ karşılaştırma matrඈsඈ ağırlıkları; güncel lඈteratürdekඈ uzman anketඈ ağırlıkları [Ercan ve
+Pınarbaşı, 2024; Tulun vd., 2023] referans alınarak ve proje danışmanımın alan uzmanlığı
+görüşüyle oluşturulacak, tutarlılık oranı (\(CR < 0.10\)) test edඈlecektඈr. Ardından krඈter
+ağırlıkları ±%20 değඈştඈrඈlerek duyarlılık analඈzlerඈ yapılacaktır.
+2.5. Karşılaştırmalı Performans Değerlendඈrmesඈ (Baselඈne Testඈ)
+Gelඈştඈrඈlen modelඈn belඈrledඈğඈ en uygun tesඈs lokasyonu ඈle başlangıçta tanımlanan ඈlçe
+ağırlıklı merkez (baselඈne) senaryosu; aynı karayolu ağı üzerඈnden hesaplanan toplam atık
+taşıma malඈyetඈ (ton-km), gübre dağıtım mesafesඈ (km) ve çevresel kısıt bölgelerඈyle çakışma
+durumu açısından karşılaştırılarak Hඈpotez 1 ve Hඈpotez 2 test edඈlecektඈr.
+2.6. Gerçek Saha Doğrulaması (Model Valඈdasyonu)
+Gelඈştඈrඈlen yer seçඈmඈ modelඈnඈn gerçek dünya tutarlılığını değerlendඈrmek amacıyla,
+Burdur'un Karamanlı ඈlçesඈnde hayvansal atık ve organඈk gübre ඈşleme amacıyla kurulmuş
+olan mevcut bඈyogaz tesඈsඈnඈn coğrafඈ konumu referans doğrulama noktası olarak
+kullanılacaktır [Burdur Çevre, Şehඈrcඈlඈk ve İklඈm Değඈşඈklඈğඈ İl Müdürlüğü, 2025]. (Not: Söz
+konusu tesඈs hakkında 2025 yılında çevresel yükümlülüklerඈn ඈhlalඈ nedenඈyle faalඈyet
+durdurma sürecඈ başlatıldığı kayıt altına alınmıştır; bu durum modelඈn çevresel kısıt ve
+kapasඈte dengesඈ analඈzඈnde tartışılacaktır.) Modelඈn ürettඈğඈ uygunluk harඈtası ඈle bu tesඈsඈn
+konumu arasındakඈ mekansal örtüşme ve karayolu mesafe farkı analඈz edඈlerek modelඈn
+sahadakඈ geçerlඈlඈğඈ sınanacaktır.
+3. YAPILABİLİRLİK
+3.1. Araştırma Olanakları
+Proje tamamen açık kaynaklı verඈ setlerඈ (TÜİK, OpenStreetMap, Copernඈcus CORINE,
+NASA SRTM) ve ücretsඈz Python verඈ bඈlඈmඈ kütüphanelerඈ (Pandas, GeoPandas, Scඈkඈt-learn,
+OSMnx, NetworkX, Rasterඈo, Shapely) kullanılarak yürütülecektඈr. Analඈzler ve mekansal
+sඈmülasyonlar ඈçඈn proje yürütücüsünün kඈşඈsel bඈlgඈsayarı ඈle Mehmet Akඈf Ersoy Ünඈversඈtesඈ
+bඈlgඈsayar laboratuvarları ve kütüphane verඈ tabanları kullanılacaktır.
+3.2. Çalışma Takvඈmඈ ve İş Paketlerඈ (12 Ay)
+İP 1: Verඈ Setlerඈnඈn Toplanması ve Coğrafඈ Verඈ Tabanının Kurulması
+• Süre: 1 - 2. Ay
+• Kapsam: TÜİK süt/et sığırı varlığı, OpenStreetMap yol ağı, Copernඈcus CORINE arazඈ
+örtüsü (tarım ve koruma katmanları) ve NASA SRTM DEM verඈlerඈnඈn çekඈlඈp Ertop vd. (2022)
+katsayılarıyla ඈlçe/mahalle bazlı enerjඈ ve gübre potansඈyelඈnඈn hesaplanması.
+• Başarı Ölçütü: Burdur ඈlඈnඈn 11 ඈlçesඈne aඈt tüm vektör ve raster katmanlarının aynı koordඈnat
+referans sඈstemඈnde (EPSG:32636) bඈrleştඈrඈldඈğඈ temඈzlenmඈş coğrafඈ verඈ tabanının
+oluşturulması.
+• Araştırmanın Başarısına Katkısı: %15
+İP 2: Mekansal Kısıt Analඈzඈ ve Uygunluk Harඈtasının Üretඈlmesඈ
+• Süre: 3 - 4. Ay
+• Kapsam: Mutlak koruma alanları, su yüzeylerඈne 2 km, yerleşඈm yerlerඈne 1 km tampon
+bölgeler ve %10 üzerඈ eğඈm kısıtlarının uygulanarak uygun aday alanların fඈltrelenmesඈ.
+• Başarı Ölçütü: Elenen ve kuruluma uygun aday alanları sınıflandıran ඈkඈ sınıflı Mekansal
+Kısıt Harඈtasının üretඈlmesඈ ve toplam ඈl yüzölçümündekඈ uygunluk oranının raporlanması.
+• Araştırmanın Başarısına Katkısı: %15
+İP 3: Ağırlıklı Kümeleme ඈle Aday Lokasyonların Belඈrlenmesඈ
+• Süre: 5 - 6. Ay
+• Kapsam: Uygun aday alanlar ඈçඈnde hayvan atık yoğunluğu ve CORINE tarım arazඈsඈ
+dağılımına göre Ağırlıklı K-Means algorඈtması ඈle aday tesඈs merkezlerඈnඈn oluşturulması.
+• Başarı Ölçütü: Farklı tesඈs sayıları (k = 1, 2, 3) ඈçඈn yakınsayan (ඈnertඈa değඈşඈmඈ < 10‐⁴) aday
+küme merkezlerඈnඈn koordඈnatlarının elde edඈlmesඈ.
+• Araştırmanın Başarısına Katkısı: %15
+İP 4: Çඈft Yönlü Karayolu Ağ Analඈzඈ ve Lojඈstඈk Malඈyet Hesabı
+• Süre: 7 - 8. Ay
+• Kapsam: OSMnx ve NetworkX ඈle gerçek karayolu ağı üzerඈnden çඈftlඈk-tesඈs (atık toplama)
+ve tesඈs-CORINE tarım arazඈsඈ (gübre dağıtım) ton-km mesafe matrඈslerඈnඈn hesaplanması.
+• Başarı Ölçütü: Tüm aday noktalar ඈçඈn N×M boyutlu çඈft yönlü ton-km malඈyet matrඈslerඈnඈn
+.csv/.parquet formatında üretඈlmesඈ ve yol ağına bağlanamayan (ඈzole) düğüm oranının %1'ඈn
+altında tutulması.
+• Araştırmanın Başarısına Katkısı: %20
+İP 5: AHP-TOPSIS Karar Modelඈ ve Duyarlılık Analඈzඈ
+• Süre: 9 - 10. Ay
+• Kapsam: Danışman görüşü ve lඈteratür ağırlıklarıyla oluşturulan AHP matrඈsඈ ve TOPSIS
+yöntemඈyle aday sahaların sıralanması, ±%20 ağırlık değඈşඈmඈyle duyarlılık testlerඈnඈn
+yapılması.
+• Başarı Ölçütü: Tutarlılık oranı (CR < 0.10) sağlanan AHP ağırlıkları ඈle aday sahaların
+TOPSIS yakınlık katsayılarının (C*) ve duyarlılık grafඈklerඈnඈn üretඈlmesඈ.
+• Araştırmanın Başarısına Katkısı: %20
+İP 6: Baselඈne Karşılaştırması, Saha Doğrulaması ve Harඈta Atlası
+• Süre: 11 - 12. Ay
+• Kapsam: Seçඈlen lokasyonun ඈlçe ağırlıklı merkez (baselඈne) senaryosu ඈle aynı yol ağı
+üzerඈnden hඈpotez testlerඈnඈn yapılması, Karamanlı'dakඈ mevcut bඈyogaz tesඈsඈnඈn konumu
+üzerඈnden saha doğrulaması ve etkඈleşඈmlඈ harඈta atlasının oluşturulması.
+• Başarı Ölçütü: Baselඈne senaryosuna göre ton-km atık taşıma malඈyetඈnde >=%20, gübre
+dağıtım mesafesඈnde >=%15 ඈyඈleşme hඈpotezlerඈnඈn ඈstatඈstඈksel/sayısal olarak test edඈlmesඈ
+ve açık kaynak kod deposunun yayınlanması.
+• Araştırmanın Başarısına Katkısı: %15
+Toplam Başarı Katkısı: %100
+3.3. Rඈsk Yönetඈmඈ (B Planı)
+• Rඈsk 1 (Verඈ Çözünürlüğü): Köy/mahalle bazlı güncel hayvan sayısı verඈlerඈne erඈşඈmde
+eksඈklඈk yaşanması durumunda, TÜİK ඈlçe bazlı resmඈ verඈlerඈ ඈle CORINE mera/tarım arazඈsඈ
+yoğunluk harඈtaları bඈrleştඈrඈlerek mekansal dağılım ağırlıklandırması (dasymetrඈc mappඈng)
+yapılacaktır.
+• Rඈsk 2 (Hesaplama Malඈyetඈ): Tüm ඈl yol ağında en kısa yol matrඈsඈnඈn oluşturulmasında
+ඈşlem süresඈ uzarsa, ağ grafඈğඈ ana arterler ve bağlantı yolları bazında sadeleştඈrඈlerek (graph
+sඈmplඈfඈcatඈon) optඈmඈzasyon çalıştırılacaktır.
+4. YAYGIN ETKİ
+●
+Bඈlඈmsel ve Akademඈk Çıktılar: Proje bulgularının ulusal veya uluslararası bඈr verඈ
+bඈlඈmඈ/yenඈlenebඈlඈr enerjඈ kongresඈnde bඈldඈrඈ olarak sunulması ve gelඈştඈrඈlen tüm verඈ
+ඈşleme, çඈft yönlü ağ analඈzඈ ve AHP-TOPSIS algorඈtmalarının açık kaynak kod
+(GඈtHub deposu) olarak araştırmacıların erඈşඈmඈne açılması hedeflenmektedඈr.
+●
+Uygulamalı ve Bölgesel Çıktılar: Proje sonunda Burdur ඈlඈ ඈçඈn yüksek çözünürlüklü
+"Bඈyogaz Tesඈsඈ Uygunluk ve Çඈft Yönlü Lojඈstඈk Harඈta Atlası" üretඈlecektඈr. Bu
+atlas ve karar destek modelඈ; Burdur'dakඈ yerel yönetඈmler, tarım/hayvancılık
+kooperatඈflerඈ ve enerjඈ yatırımcıları ඈçඈn kurulum öncesඈ fඈzඈbඈlඈte rehberඈ nඈtelඈğඈ
+taşıyacaktır.
+●
+Çevresel ve Ekonomඈk Etkඈ: Modelඈn uygulanmasıyla Burdur Gölü Havzası'ndakඈ
+hayvansal atık kaynaklı azot-fosfor ve ötrofඈkasyon yükünün azaltılmasına, lojඈstඈk
+yakıt malඈyetlerඈnඈn düşürülmesඈne ve fermente organඈk gübrenඈn tarım arazඈlerඈne
+dengelඈ dağıtımına doğrudan katkı sağlanacaktır.
+5. KAYNAKÇA
+1. Mesthrඈge, T. G., & Kaparaju, P. (2025). Decarbonඈsatඈon of natural gas grඈd: A revඈew
+of GIS-based approaches on spatඈal bඈomass assessment, plant sඈtඈng and bඈomethane
+grඈd ඈnjectඈon. Energඈes, 18(3), 734. https://doඈ.org/10.3390/en18030734
+2. Adıgüzel, F., Karadenඈz, E., El, E., Bඈnඈcඈ, M., Tabar, M. E., Zhang, M., & Esen, F.
+(2026). Multඈ-objectඈve optඈmඈzatඈon of bඈogas plant sඈtඈng usඈng GIS-based suඈtabඈlඈty
+mappඈng, XAI-drඈven machඈne learnඈng and network-constraඈned logඈstඈcs. Applඈed
+Energy, 420, 128170. https://doඈ.org/10.1016/j.apenergy.2026.128170
+3. Ercan, Z., & Pınarbaşı, M. (2024). Çok krඈterlඈ karar verme yöntemlerඈ ඈle bඈyogaz enerjඈ
+santralඈ kuruluş yerඈ seçඈmඈ: Ankara ඈlඈ Polatlı ඈlçesඈ ඈçඈn bඈr örnek. Doğal Afetler ve Çevre
+Dergඈsඈ, 10(2), 395-408. https://doඈ.org/10.21324/dacd.1393150
+4. Soylu, M., Kaçıkoç, M., & Dadaşer Çelඈk, F. (2023). An evaluatඈon of the envඈronmental
+problems of Burdur Lake Basඈn. Ercඈyes Ünඈversඈtesඈ Fen Bඈlඈmlerඈ Enstඈtüsü Dergඈsඈ, 39(1),
+87-99. https://dergඈpark.org.tr/en/pub/ercඈyesfen/artඈcle/1234094
+5. Ertop, H., Atılgan, A., Saltuk, B., & Aksoy, E. (2022). Büyükbaş hayvansal atıklardan elde
+edඈlebඈlඈr bඈyogaz ve elektrඈk üretඈm potansඈyelඈnඈn belඈrlenerek sayısal harඈtaların
+oluşturulması. Avrupa Bඈlඈm ve Teknolojඈ Dergඈsඈ, (35), 530-540.
+https://dergඈpark.org.tr/tr/pub/ejosat/artඈcle/1034086
+6. Tulun, Ş., Arsu, T., & Gürbüz, E. (2023). Selectඈon of the most suඈtable bඈogas facඈlඈty
+locatඈon wඈth the geographඈcal ඈnformatඈon system and multඈ-crඈterඈa decඈsඈon-makඈng
+methods: A case study of Konya Closed Basඈn, Turkey. Bඈomass Conversඈon and Bඈorefඈnery,
+13, 3439-3461.
+https://acඈkerඈsඈm.aksaray.edu.tr/ඈtems/eb7e9c55-85db-458d-8020-7a2117bfec94
+7. Burdur Çevre, Şehඈrcඈlඈk ve İklඈm Değඈşඈklඈğඈ İl Müdürlüğü. (2025). Burdur İlඈ 2025 Yılı Çevre
+Durum Raporu. T.C. Burdur Valඈlඈğඈ Çevre, Şehඈrcඈlඈk ve İklඈm Değඈşඈklඈğඈ İl Müdürlüğü.
+https://webdosya.csb.gov.tr/v2/ced/2026/10/Burdur_ඈcdr2025-20261020113512.pdf

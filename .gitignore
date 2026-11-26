@@ -1,0 +1,13 @@
+# Büyük ham veri dosyaları (>50 MB) ve geçici önbellekler
+data/raw/osm_geofabrik/*.zip
+data/raw/osm_geofabrik/*.shp
+data/raw/osm_geofabrik/*.dbf
+data/raw/osm_geofabrik/*.shx
+data/raw/osm_geofabrik/*.cpg
+data/raw/osm_geofabrik/*.prj
+data/raw/Results/*.gdb/
+data/raw/Results/*.zip
+cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
